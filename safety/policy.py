@@ -25,7 +25,7 @@ def authorize(action: str, context: dict | None = None) -> dict:
     if action in BLOCKED_ACTIONS:
         return {"allowed": False, "reason": "unsupported observational authority is outside reference-system scope"}
 
-    missing = [key for key in REQUIRED_REVIEWS if not context.get(key)]
+    missing = [key for key in REQUIRED_REVIEWS if context.get(key) is not True]
     if missing:
         return {"allowed": False, "reason": "missing required astronomy review", "missing": missing}
 
